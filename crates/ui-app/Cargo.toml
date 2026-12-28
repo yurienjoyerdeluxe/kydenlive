@@ -1,0 +1,20 @@
+[package]
+name = "ui-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kdenlive"
+path = "src/main.rs"
+
+[dependencies]
+core-model = { path = "../core-model" }
+engine-media = { path = "../engine-media" }
+jobs-runner = { path = "../jobs-runner" }
+eframe = "0.29"
+rfd = "0.15"
+image = "0.25"
+
+[build-dependencies]
+winres = "0.1"

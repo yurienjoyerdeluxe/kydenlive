@@ -1,0 +1,67 @@
+use std::path::PathBuf;
+use core_model::effects::TransitionKind;
+use core_model::id::{AssetId, ClipId, EffectId, FolderId, TrackId, TransitionId};
+use core_model::marker::ColorTag;
+use core_model::timeline::{ResizeEdge, TrackKind};
+use core_model::titles::TitleClipData;
+
+#[derive(Debug, Clone)]
+#[allow(dead_code)]
+pub enum UiCommand {
+    ImportMediaDialog,
+    ImportMediaPath { path: PathBuf, insert_on_track: Option<(TrackId, i64)> },
+    AddFolder(String, Option<FolderId>),
+    AddColorClip { name: String, rgba: [u8; 4], duration: i64 },
+    AddTitleClip { name: String, data: TitleClipData, duration: i64 },
+    UpdateTitleAsset { asset_id: AssetId, data: TitleClipData },
+    OpenTitleEditor(Option<AssetId>),
+    AddDemoAudio,
+    RequestDeleteAsset(AssetId),
+    ConfirmDeleteAsset(AssetId),
+    GenerateProxy(AssetId),
+    RemoveProxy(AssetId),
+    AnalyzeSelectedAudio,
+    RunSpeechToText,
+    AddTrack(String, TrackKind),
+    DeleteTrack(TrackId),
+    InsertAsset { asset_id: AssetId, track_id: TrackId, position: i64 },
+    MoveSelection {
+        clip_moves: Vec<(ClipId, TrackId, i64)>,
+        transition_moves: Vec<(TransitionId, TrackId, i64)>,
+    },
+    MoveTransition { transition_id: TransitionId, track_id: TrackId, position: i64 },
+    ResizeClip { clip_id: ClipId, edge: ResizeEdge, target_frame: i64 },
+    ResizeTransition { transition_id: TransitionId, new_position: i64, new_duration: i64 },
+    GroupSelectedClips,
+    UngroupSelectedClips,
+    CopySelectedClips,
+    CutSelectedClips,
+    PasteClipsAtPlayhead,
+    SplitAtPlayhead,
+    SplitClipAtFrame { clip_id: ClipId, frame: i64 },
+    SpacerShiftFromFrame { start_frame: i64, delta_frames: i64 },
+    DeleteSelectedClips,
+    AddMarkerAtPlayhead { label: String, duration: i64, tag: ColorTag },
+    AddEffect { clip_id: ClipId, descriptor_id: String },
+    RemoveEffect { clip_id: ClipId, effect_id: EffectId },
+    AddKeyframe { clip_id: ClipId, effect_id: EffectId, param_id: String, value: f64 },
+    ToggleKeyframeAtPlayhead { clip_id: ClipId, effect_id: EffectId },
+    MoveKeyframe { clip_id: ClipId, effect_id: EffectId, old_frame: i64, new_frame: i64 },
+    SetKeyframeInterp { clip_id: ClipId, effect_id: EffectId, frame: i64, interp: core_model::effects::InterpType },
+    AddTransition { kind: TransitionKind, track_id: TrackId, position: i64, duration: i64 },
+    AddSubtitleAtPlayhead { text: String, duration_frames: i64 },
+    DeleteSubtitle(usize),
+    ImportSrtDialog,
+    ExportSrtDialog,
+    InvalidatePreview,
+    Undo,
+    Redo,
+    SaveProjectDialog,
+    LoadProjectDialog,
+    BrowseExportPath,
+    StartExport,
+    CancelExport,
+    Seek(i64),
+    StepFrame(i64),
+    TogglePlay,
+}

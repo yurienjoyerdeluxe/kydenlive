@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core-model",
+    "crates/engine-media",
+    "crates/jobs-runner",
+    "crates/ui-app",
+]
+
+[workspace.package]
+version = "26.12.0"
+edition = "2021"
+license = "GPL-3.0-or-later"

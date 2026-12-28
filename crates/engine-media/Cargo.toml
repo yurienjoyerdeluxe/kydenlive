@@ -1,0 +1,13 @@
+[package]
+name = "engine-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+core-model = { path = "../core-model" }
+fontdue = "0.9"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp"] }
+lru = "0.12"
+rodio = { version = "0.19", default-features = false }
+thiserror = "1"
