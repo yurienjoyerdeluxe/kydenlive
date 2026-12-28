@@ -1,6 +1,7 @@
-# kdenlive-rs (Alpha v0.1.0)
+# kydenlive-rs (Alpha v0.1.0)
 
 An unofficial, experimental Rust desktop video editor inspired by **Kdenlive**, built with `eframe`/`egui` and backed by `FFmpeg`.
+<img width="2172" height="724" alt="4d73fa93-9aa3-490c-bbe7-1cac76cdddd0" src="https://github.com/user-attachments/assets/8b3bad57-29b1-46d2-b242-e18b2639cd41" />
 
 > **Status:** Early Alpha (`v0.1.0-alpha`). Expect rough edges, ongoing performance tuning, and breaking changes while core workflows stabilize.
 
